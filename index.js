@@ -1,16 +1,21 @@
 const express = require('express');
 const mysql = require('mysql');
+require('dotenv').config(); // loads local .env (see .env.example); dotenv is already a dependency
 const app = express();
 const port = 3000;
 
 app.use(express.json());
 
-// MySQL connection
+// MySQL connection - configuration comes from the environment so no
+// credentials are hardcoded. Defaults are the original localhost-only dev
+// values; the empty-password default is local-dev only (a local MySQL with
+// no password). Set DB_HOST / DB_USER / DB_PASSWORD / DB_NAME in a local
+// .env (see .env.example) for anything else.
 const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',
-  password: '',
-  database: 'School_Management'
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'School_Management'
 });
 
 db.connect((err) => {
