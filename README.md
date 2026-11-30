@@ -46,3 +46,10 @@ curl "http://localhost:3000/listSchools?latitude=25.2138&longitude=75.8648"
 ## Status
 
 Small API project, built for learning. It is not deployed. There is no test suite and no `start` script — run it with `node index.js`.
+
+---
+## Author
+
+Built by **Shruti Yadav** — B.Tech ECE, IIIT Kota (Class of 2027). [GitHub](https://github.com/yadavshruti6) · [LinkedIn](https://www.linkedin.com/in/shruti-yadav-57108a2a3/)
+
+
