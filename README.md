@@ -2,12 +2,18 @@
 
 A Node.js API to add schools and locate them by proximity. Built with Express and MySQL, tested with Postman.
 
-## Tech Stack
+## Status
+
+**Working locally — not deployed by design.** This is a small learning API and is intentionally never deployed. Run it locally only. There is no live demo, no test suite, and no `start` script — run it with `node index.js`.
+
+## Tech stack
 
 - Node.js
 - Express 5
-- MySQL (`mysql` / `mysql2` drivers)
+- MySQL (`mysql` driver — see note below)
 - dotenv, body-parser
+
+> Note: the code currently uses the `mysql` driver. A swap to `mysql2` is pending Shruti's approval and has not been done yet.
 
 ## Endpoints
 
@@ -43,13 +49,16 @@ curl -X POST http://localhost:3000/addSchool \
 curl "http://localhost:3000/listSchools?latitude=25.2138&longitude=75.8648"
 ```
 
-## Status
+## Known limitations
 
-Small API project, built for learning. It is not deployed. There is no test suite and no `start` script — run it with `node index.js`.
+- **Not deployed by design** — local use only.
+- No test suite; verified manually with Postman.
+- No `start` script in `package.json`.
+- The `mysql` → `mysql2` driver swap is pending approval.
+- `/students` returns hardcoded sample data, not database rows.
 
 ---
+
 ## Author
 
 Built by **Shruti Yadav** — B.Tech ECE, IIIT Kota (Class of 2027). [GitHub](https://github.com/yadavshruti6) · [LinkedIn](https://www.linkedin.com/in/shruti-yadav-57108a2a3/)
-
-
